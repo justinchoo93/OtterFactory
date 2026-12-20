@@ -24,6 +24,13 @@ task's local `artifacts/ui/` folder.
 These skills live in this checkout. To use them from a parent workspace, reference
 their paths in that workspace's AGENTS.md. No global skill installation is required.
 
+### Try a skill before it merges
+
+Ask the feature worker to start a separate OtterFactory workdirectory and worker
+for the improvement. Then ask it to [try the draft](.agents/skills/using-otterfactory/SKILL.md#try-a-draft-skill-on-a-feature)
+on the original feature only. Evidence stays local and shared defaults stay unchanged.
+You can request landing for either task by name or name both together.
+
 ## Local commands
 
 Put OtterFactory beside the primary checkouts. Use Python 3.9+, Git, tar and
