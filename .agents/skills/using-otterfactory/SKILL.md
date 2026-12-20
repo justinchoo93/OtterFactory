@@ -51,7 +51,10 @@ Use only when the user requests this workflow. Leave ordinary coding tasks alone
 - `./otter add NAME REPO [REPO ...]` fetches latest main for each addition.
   Update the matching T3 project's tracked folders with the new checkouts.
 - For landing, use [land-prs](../land-prs/SKILL.md). Landing leaves the task open.
-- Only on explicit archive, stop writers, including active builds. Run `./otter archive NAME`.
+- For explicit cleanup, follow [workdirectory-cleanup](../workdirectory-cleanup/SKILL.md)
+  to identify the task thread before archiving and settle it afterward.
+- On explicit archive or as part of cleanup, stop writers, including active builds.
+  Run `./otter archive NAME`.
   It removes clean and dirty worktrees, preserving the branches, staged and working files,
   ignored files, notes and artifacts locally. Archive the matching T3 project with
   `t3_project_update` after success. Retain the thread history.
