@@ -5,7 +5,9 @@ description: Manage OtterFactory workdirectories and their T3 threads on explici
 
 # Using OtterFactory
 
-Locate the factory from this skill's directory, three levels up. Run `./otter` there.
+Run `./otter` in the main factory checkout. From its copy of this skill, go up
+three directories. Inside a task, find the task root containing `workdirectory.json`.
+The main factory is `../..` from that root or `../../..` from a repo root inside it.
 Use only when the user requests this workflow. Leave ordinary coding tasks alone.
 
 ## Start a task
@@ -27,6 +29,21 @@ Use only when the user requests this workflow. Leave ordinary coding tasks alone
    exact thread link. Reuse the same clientRequestId when retrying a lost launch response.
    If T3 is unavailable, report the saved path and unfinished thread setup.
 4. Use shared `notes.md` and `artifacts/` as useful. No required planning or review phases.
+
+## Try a draft skill on a feature
+
+1. When asked to start a factory improvement from a feature thread, run
+   `./otter list` in the main factory. Choose an unused kebab-case task name
+   for `IMPROVEMENT` and run `./otter create IMPROVEMENT OtterFactory`.
+   Follow the T3 steps above to launch a separate worker. Ask it to return
+   the draft's skill folder name (`SKILL_NAME`), which may differ from `IMPROVEMENT`.
+2. In the original thread, start at the feature task root (`.workdirectories/FEATURE/`).
+   Explicitly read `../IMPROVEMENT/OtterFactory/.agents/skills/SKILL_NAME/SKILL.md`
+   using the improvement task name and skill folder. Apply the unmerged draft
+   only to `FEATURE` without installing it or changing shared defaults.
+   Keep trial evidence local in the feature task's `artifacts/` folder.
+3. Land only the named tasks the user requests. They can ask for `FEATURE`,
+   `IMPROVEMENT`, or both in one request.
 
 ## Existing tasks
 
