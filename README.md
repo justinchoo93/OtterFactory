@@ -16,7 +16,12 @@ Ask to **land this workdirectory** to prepare, publish and merge its PRs. The
 rechecks the remaining PRs after each merge. The task stays open for follow-up.
 Ask to **archive** or **delete** it separately.
 
-Both skills live in this checkout. To use them from a parent workspace, reference
+For visible UI changes, task instructions point workers to the
+[visual evidence skill](.agents/skills/ui-visual-evidence/SKILL.md). It walks through
+the real interface on phone and desktop with mock data only. Captures stay in the
+task's local `artifacts/ui/` folder.
+
+These skills live in this checkout. To use them from a parent workspace, reference
 their paths in that workspace's AGENTS.md. No global skill installation is required.
 
 ## Local commands
