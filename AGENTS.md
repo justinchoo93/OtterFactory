@@ -5,6 +5,7 @@ Ordinary work has no prescribed process. Follow the personal workspace instructi
 `../AGENTS.md` when present and the instructions inside each checkout.
 
 - [using-otterfactory](.agents/skills/using-otterfactory/SKILL.md) manages tasks and T3 threads.
+- [workdirectory-cleanup](.agents/skills/workdirectory-cleanup/SKILL.md) archives a task and settles its T3 thread on explicit cleanup requests.
 - For visible UI changes in a factory task, use
   [ui-visual-evidence](.agents/skills/ui-visual-evidence/SKILL.md) to show phone and
   desktop results locally with mock data only.

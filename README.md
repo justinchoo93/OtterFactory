@@ -14,7 +14,11 @@ thread. The original thread stays available. No particular planning process is r
 Ask to **land this workdirectory** to prepare, publish and merge its PRs. The
 [landing skill](.agents/skills/land-prs/SKILL.md) checks all repos first and
 rechecks the remaining PRs after each merge. The task stays open for follow-up.
-Ask to **archive** or **delete** it separately.
+
+Ask to **clean up this workdirectory** to [archive the task and its T3 project,
+then settle its thread](.agents/skills/workdirectory-cleanup/SKILL.md).
+Ask to **archive** it alone to leave the thread's status unchanged. Deletion
+requires a separate request.
 
 For visible UI changes, task instructions point workers to the
 [visual evidence skill](.agents/skills/ui-visual-evidence/SKILL.md). It walks through
