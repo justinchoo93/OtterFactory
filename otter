@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""OtterFactory's local interface. The T3 agent owns thread and PR operations."""
+
+import argparse
+import fcntl
+import json
+import os
+import subprocess
+import sys
+
+import factory
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="command", required=True)
+    for action, help_text in {
+        "list": "List active and archived workdirectories",
+        "create": "Create worktrees from freshly fetched origin/main",
+        "add": "Add new repositories from freshly fetched origin/main",
+        "status": "Show the task, worktrees and T3 project arguments",
+        "archive": "Snapshot dirty files, remove worktrees and keep branches",
+        "restore": "Restore archived worktrees at their saved branch tips",
+        "delete": "Permanently delete a task, its worktrees and its primary local task branches",
+        "preflight": "Check the workdirectory's PRs together without merging",
+    }.items():
+        parser = commands.add_parser(action, help=help_text, description=help_text)
+        if action != "list":
+            parser.add_argument("name")
+        if action in ("create", "add"):
+            parser.add_argument("repos", nargs="+", metavar="REPO")
+    args = cli.parse_args()
+    os.umask(0o077)
+    factory.ensure_store()
+    with (factory.STORE / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if args.command == "list":
+            return factory.list_tasks()
+        task = factory.Task(args.name, create=args.command == "create")
+        if args.command in ("create", "add"):
+            task.add(args.repos)
+        elif args.command == "delete":
+            task.delete()
+            return {"deleted": args.name}
+        elif args.command == "archive":
+            task.archive()
+        elif args.command == "restore":
+            task.restore()
+        elif args.command == "preflight":
+            from landing import preflight
+
+            return preflight(task)
+        return task.status()
+
+
+if __name__ == "__main__":
+    try:
+        result = main()
+        print(json.dumps(result, indent=2))
+        if result.get("ready") is False:
+            sys.exit(1)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(f"otter: {error}")
