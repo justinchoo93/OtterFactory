@@ -5,6 +5,9 @@ Ordinary work has no prescribed process. Follow the personal workspace instructi
 `../AGENTS.md` when present and the instructions inside each checkout.
 
 - [using-otterfactory](.agents/skills/using-otterfactory/SKILL.md) manages tasks and T3 threads.
+- For visible UI changes in a factory task, use
+  [ui-visual-evidence](.agents/skills/ui-visual-evidence/SKILL.md) to show phone and
+  desktop results locally with mock data only.
 - [land-prs](.agents/skills/land-prs/SKILL.md) coordinates GitHub PRs for one task.
 
 Run `./otter` from this checkout. Keep everything under `.workdirectories/` local, including

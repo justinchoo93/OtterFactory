@@ -175,6 +175,10 @@ class Task:
                     f"# {self.name}\n\nWork inside the checkouts in this folder. "
                     "Read ../../AGENTS.md, ../../../AGENTS.md and each relevant repo's "
                     "AGENTS.md. Shared notes and artifacts are optional.\n"
+                    "Check and use each repo's declared runtime version when running its tools.\n"
+                    "For visible UI changes, use "
+                    "[ui-visual-evidence](../../.agents/skills/ui-visual-evidence/SKILL.md) "
+                    "to show phone and desktop results locally with mock data only.\n"
                     "For workdirectory operations or landing, use the corresponding "
                     "skill under ../../.agents/skills/ and run ../../otter from here.\n"
                 )

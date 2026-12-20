@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -81,6 +82,19 @@ class Workspace(unittest.TestCase):
 
 
 class Lifecycle(Workspace):
+    def test_ui_skill_reachable_from_factory_and_new_task(self):
+        skill = Path(".agents/skills/ui-visual-evidence/SKILL.md")
+        target = self.factory / skill
+        target.parent.mkdir(parents=True)
+        shutil.copy(factory.ROOT / skill, target)
+        shutil.copy(factory.ROOT / "AGENTS.md", self.factory)
+        self.run_cli("create", "demo", "Client")
+        for folder in (self.factory, self.task):
+            with self.subTest(folder=folder):
+                instructions = (folder / "AGENTS.md").read_text()
+                links = re.findall(r"\]\(([^)]+/SKILL\.md)\)", instructions)
+                self.assertIn(target, [(folder / link).resolve() for link in links])
+
     def test_latest_on_create_and_add(self):
         sha = self.advance_main(self.client)
         (self.client / "code").write_text("personal edit")
